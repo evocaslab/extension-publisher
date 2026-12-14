@@ -1,0 +1,11 @@
+# Shelfkeeper
+
+> Planned browser extension that publishes signed releases of self-hosted tools from GitHub into Nextcloud folders,
+> with plain install guides. Nothing runs yet and there is nothing to install. Repository: extension-publisher.
+
+## Docs
+
+- [Project page](https://docs.evocaslab.com/extension-publisher/): what it will do and its limits
+- [README](https://raw.githubusercontent.com/evocaslab/extension-publisher/main/README.md)
+- [Design](https://raw.githubusercontent.com/evocaslab/extension-publisher/main/docs/design/publisher.md)
+- [Agent skill](https://raw.githubusercontent.com/evocaslab/extension-publisher/main/skills/extension-publisher/SKILL.md)

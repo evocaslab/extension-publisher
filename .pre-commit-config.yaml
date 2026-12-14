@@ -1,0 +1,40 @@
+# Hooks run by prek (or pre-commit) on every commit and by `just q-check` on all files.
+# Revisions are pinned by commit SHA, the tag in the comment; Dependabot updates both.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47 # v0.50.1
+    hooks:
+      - id: markdownlint
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      # needs.yaml: schema, one-line reasons, and the README table generated from it.
+      - id: needs-lint
+        name: needs.yaml lint
+        entry: needs lint
+        language: python
+        additional_dependencies: ["evocaslab-needs==0.1.2"]
+        files: ^needs\.yaml$
+        pass_filenames: false
+      - id: needs-render
+        name: needs.yaml render is current
+        entry: needs render --check
+        language: python
+        additional_dependencies: ["evocaslab-needs==0.1.2"]
+        files: ^(needs\.yaml|README\.md)$
+        pass_filenames: false

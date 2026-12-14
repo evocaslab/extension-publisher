@@ -1,0 +1,28 @@
+# The gate on every push to main and every pull request: every prek hook on every file, the same as `just q-check`.
+# GitHub-hosted runner only. Actions are pinned by full commit SHA (Dependabot updates the pin and the comment).
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Run every hook
+        run: uvx prek@0.5.10 run --all-files --show-diff-on-failure

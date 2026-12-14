@@ -1,0 +1,7 @@
+# Structure checks only; line length and other style rules are off.
+default: true
+MD013: false
+MD033: false
+MD041: false
+MD060: false
+MD052: false  # numbered citations like [1][2] point at a Sources list, not reference links

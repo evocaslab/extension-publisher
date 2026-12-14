@@ -1,0 +1,20 @@
+# The repo dossier: which documents explain this repo. Checked by `dossier check`.
+schema: 1
+kind: web
+parts:
+  identity:
+    present: [docs/brand.md, brand/brand.yaml]
+  purpose:
+    present: [README.md]
+  reasoning:
+    present: [docs/design/publisher.md, docs/decisions/]
+  design:
+    present: [ARCHITECTURE.md, docs/user-stories.md]
+  contract:
+    exempt: no release yet; a changelog starts with the first version
+  trust:
+    present: [LICENSE, LICENSE-MIT, LICENSE-APACHE, SECURITY.md]
+  help:
+    exempt: one maintainer and no outside contributions yet; the README Develop section covers setup
+  agents:
+    present: [AGENTS.md, skills/extension-publisher/SKILL.md]

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Shelfkeeper: releases of your tools in Nextcloud folders</title>
+    <meta name="description" content="Planned browser extension that publishes signed releases of self-hosted tools into Nextcloud folders.">
+    <link rel="canonical" href="https://docs.evocaslab.com/extension-publisher/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Shelfkeeper: releases of your tools in Nextcloud folders">
+    <meta property="og:description" content="Every release in its place, ready to install.">
+    <meta property="og:url" content="https://docs.evocaslab.com/extension-publisher/">
+    <meta property="og:image" content="https://docs.evocaslab.com/extension-publisher/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Shelfkeeper: every release in its place, ready to install">
+    <meta name="twitter:card" content="summary_large_image">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="home" href="https://docs.evocaslab.com/">EvoCASLab <b>docs</b></a>
+      <nav aria-label="Page sections">
+        <ul>
+          <li><a href="#status">Status</a></li>
+          <li><a href="#does">What it will do</a></li>
+          <li><a href="#limits">Limits</a></li>
+          <li><a href="#agents">AI agents</a></li>
+          <li><a href="https://github.com/evocaslab/extension-publisher">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <h1><img src="logo.svg" alt="" width="44" height="44">Shelfkeeper</h1>
+      <p class="tagline">Every release in its place, ready to install.</p>
+      <p class="lead">A browser extension that will copy new releases of your self-hosted tools from GitHub into
+        Nextcloud folders, so the people who use them find the current version and a plain install guide in one place.</p>
+
+      <h2 id="status">Status</h2>
+      <p><strong>Planned.</strong> Nothing runs yet and there is nothing to install. The design is written and open to
+        read: <a href="https://github.com/evocaslab/extension-publisher/blob/main/docs/design/publisher.md">the design
+        note</a>.</p>
+
+      <h2 id="does">What it will do</h2>
+      <p>For the person who releases tools and hands them to people who are not engineers. Self-hosted browser
+        extensions come first; each tool has its own entry and folder.</p>
+      <pre tabindex="0" aria-label="Planned folder of one tool"><code>my-tool/
+  my-tool-1.4.0.zip
+  my-tool-1.4.0.zip.sig
+  Readme.md
+  INSTALL-en.md</code></pre>
+      <ul>
+        <li>Watch the GitHub releases of each listed tool, also in private repositories, with a read-only token.</li>
+        <li>Check the signature with the tool's public key before anything is written.</li>
+        <li>Write through the browser's signed-in Nextcloud session: no app password, and the server does not have to be
+          reachable from GitHub.</li>
+        <li>Keep at most 3 versions, deleting only files named <code>&lt;package&gt;-&lt;version&gt;.zip</code> or
+          <code>.zip.sig</code>.</li>
+        <li>Write an install guide into each folder, in English and Ukrainian by default.</li>
+      </ul>
+
+      <h2 id="limits">Limits</h2>
+      <ul>
+        <li>It publishes only while a browser with Shelfkeeper runs and is signed in to Nextcloud.</li>
+        <li>It does not sign releases and does not publish to browser stores.</li>
+        <li>Nothing has run against a real server yet.</li>
+      </ul>
+
+      <h2 id="agents">Use with AI agents</h2>
+      <p>The <a href="https://github.com/evocaslab/extension-publisher/blob/main/skills/extension-publisher/SKILL.md">agent
+        skill</a> holds the rules for the cleanup, the signature check and Nextcloud access.</p>
+    </main>
+    <footer class="site-footer">
+      <p><a href="https://github.com/evocaslab/extension-publisher">Source</a> ·
+        <a href="https://github.com/evocaslab/extension-publisher/blob/main/ARCHITECTURE.md">How it is built</a> ·
+        <a href="https://github.com/evocaslab/extension-publisher/releases">Releases</a> ·
+        <a href="https://github.com/evocaslab/.github/blob/main/SECURITY.md">Security</a> ·
+        <a href="https://docs.evocaslab.com/">More tools</a></p>
+      <p>Code: MIT or Apache-2.0. The name and the mark are not part of those licences. No cookies, no trackers, no
+        scripts.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+# Brand source of truth for Shelfkeeper. Masters hold light colours only; `brandforge build` writes the dark, mono,
+# favicon and animated files into generated/.
+schema: 1
+
+languages:
+  - {code: en, label: Eng, name: English}
+default_language: en
+
+name:
+  en: Shelfkeeper
+tagline:
+  en: Every release in its place, ready to install.
+mission:
+  en: The people who install a self-hosted tool find its current version and a plain install guide in one place.
+vision:
+  en: Nobody asks which file is the latest one, or how to install it.
+
+# Forest green with amber. The mark keeps the same tile in both themes; only the page roles change.
+roles:
+  paper:      {light: "#F5F8F6", dark: "#0F1714", meaning: {en: Page background}}
+  surface:    {light: "#FFFFFF", dark: "#16211D", meaning: {en: "Cards, inputs"}}
+  ink:        {light: "#13201B", dark: "#E6EFEB", meaning: {en: Body text}}
+  muted:      {light: "#4A5A53", dark: "#A8B8B1", meaning: {en: Secondary text}}
+  primary:    {light: "#0A6B4A", dark: "#4FD1A5", meaning: {en: "The one accent: links and buttons"}}
+  on-primary: {light: "#FEFEFD", dark: "#08201A", meaning: {en: Text on the accent}}
+  accent:     {light: "#8A5300", dark: "#FFC857", meaning: {en: Rare warm highlight in text}}
+  focus:      {light: "#13201C", dark: "#E6EFEC", meaning: {en: Keyboard focus ring}}
+  mark-tile:  {light: "#0A6B4B", dark: "#0A6B4B", meaning: {en: "The mark's tile; one step off primary so the dark build leaves it"}}
+  mark-box:   {light: "#FFFFFE", dark: "#FFFFFE", meaning: {en: "First box and the shelf"}}
+  mark-mint:  {light: "#A7E3CB", dark: "#A7E3CB", meaning: {en: Third box}}
+  mark-amber: {light: "#FFB627", dark: "#FFB627", meaning: {en: "The middle box: the newest release"}}
+
+pairs:
+  - {fg: ink, bg: paper, kind: text, level: aaa, use: Body text on the page}
+  - {fg: ink, bg: surface, kind: text, level: aa, use: Body text on a card}
+  - {fg: muted, bg: paper, kind: text, level: aa, use: Secondary text on the page}
+  - {fg: muted, bg: surface, kind: text, level: aa, use: Secondary text on a card}
+  - {fg: primary, bg: paper, kind: text, level: aa, use: Link on the page}
+  - {fg: primary, bg: surface, kind: text, level: aa, use: Link on a card}
+  - {fg: on-primary, bg: primary, kind: text, level: aa, use: Button label on the accent}
+  - {fg: accent, bg: paper, kind: text, level: aa, use: Highlight on the page}
+  - {fg: focus, bg: paper, kind: ui, level: aa, use: Focus ring on the page}
+  - {fg: focus, bg: surface, kind: ui, level: aa, use: Focus ring on a card}
+  - {fg: mark-box, bg: mark-tile, kind: ui, level: aa, use: First box and shelf on the tile}
+  - {fg: mark-mint, bg: mark-tile, kind: ui, level: aa, use: Third box on the tile}
+  - {fg: mark-amber, bg: mark-tile, kind: ui, level: aa, use: Middle box on the tile}
+
+fonts:
+  body:
+    family: system-ui
+    fallback: [Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif]
+    license: system fonts
+    note: System fonts only; nothing is downloaded or self-hosted.
+
+assets:
+  - {id: mark, form: mark, path: logo-mark.svg, mono: false, label: {en: Mark}}
+  - {id: small-mark, form: small-mark, path: favicon.svg, mono: false, label: {en: Small mark (16 to 32 px)}}
+  - {id: mono-mark, form: mono, path: logo-mark-mono.svg, label: {en: One colour}}
+  - {id: lockup, form: lockup, path: logo-full.svg, mono: false, label: {en: Lockup}}
+
+  # The first frame is the whole lockup: each box swells in turn and settles back. Reduced motion shows the master.
+  - id: animated
+    form: lockup
+    path: logo-full.svg
+    mono: false
+    label: {en: Animated lockup}
+    note: {en: "README and docs page: the boxes swell one by one, then rest."}
+    animation:
+      duration: 3
+      parts:
+        - {target: "#box1", preset: pulse, scale: 1.12, count: 1, start: 1.0, duration: 0.6}
+        - {target: "#box2", preset: pulse, scale: 1.12, count: 1, start: 1.4, duration: 0.6}
+        - {target: "#box3", preset: pulse, scale: 1.12, count: 1, start: 1.8, duration: 0.6}
+
+budgets:
+  svg_bytes: 4096
+
+icons:
+  background_role: paper
+
+legal:
+  owner: EvoCASLab
+  artwork_license: LicenseRef-All-Rights-Reserved
+  license_file: legal/all-rights-reserved.txt
+  trademark:
+    en: "Shelfkeeper and its mark belong to EvoCASLab. The code is MIT or Apache-2.0; the name and the mark are not part of those licences. A fork must use another name and mark."

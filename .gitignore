@@ -1,0 +1,17 @@
+# Dependencies and build output of the extension
+node_modules
+.output/
+.wxt/
+dist/
+*.zip
+*.zip.sig
+
+# Local secrets and signing keys never belong here
+.env
+.env.*
+*.pem
+
+# Worktrees and editor folders
+.worktrees/
+.idea/workspace.xml
+.vscode/

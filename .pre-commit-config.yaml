@@ -9,6 +9,8 @@ repos:
         args: [--markdown-linebreak-ext=md]
       - id: end-of-file-fixer
       - id: check-yaml
+        # pnpm writes a lock file of several YAML documents.
+        exclude: pnpm-lock\.yaml$
       - id: check-toml
       - id: check-json
       - id: check-added-large-files
@@ -23,6 +25,13 @@ repos:
       - id: gitleaks
   - repo: local
     hooks:
+      # The extension's own checks: types (vue-tsc), lint (strictest typescript-eslint, Vue, accessibility), unit tests.
+      - id: extension-checks
+        name: extension types, lint and unit tests
+        entry: bash -c 'pnpm install --frozen-lockfile --silent && pnpm typecheck && pnpm lint && pnpm test'
+        language: system
+        pass_filenames: false
+        files: ^(entrypoints/|lib/|public/|.*\.(ts|vue|js|json)$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$)
       # needs.yaml: schema, one-line reasons, and the README table generated from it.
       - id: needs-lint
         name: needs.yaml lint

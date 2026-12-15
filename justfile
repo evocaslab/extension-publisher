@@ -13,6 +13,11 @@ default:
 q-check:
     prek run --all-files
 
+# Build the extension for Chrome into .output/chrome-mv3 ("Load unpacked")
+[group('build')]
+build:
+    pnpm install --frozen-lockfile && pnpm build
+
 # Quick checks on the changed files while editing
 [group('quality')]
 q-fast:

@@ -1,6 +1,7 @@
 # Architecture
 
-Reviewed against the code on 2026-12-14: there is no code yet, so this is the planned shape from
+Reviewed against the code on 2026-12-15: the skeleton exists (WXT and Vue; a settings page and `lib/settings.ts`,
+which saves entries and keeps tokens in a separate record); the other parts are the planned shape from
 [docs/design/publisher.md](docs/design/publisher.md).
 
 Shelfkeeper, "the publisher" below, is a browser extension used by one publisher account. It reads releases from GitHub and writes packages
@@ -26,7 +27,9 @@ flowchart LR
 
 ## Planned parts
 
-- Settings page: one entry per tool (repository, package name, public key, folder, keep N, token, languages).
+- Settings page (built): one entry per tool (repository, package name, public key, folder, keep N up to 3, token,
+  languages). Entries and the switch are in `storage.local`; tokens are in `storage.local`, or in `storage.session`
+  when "keep tokens only for this browser session" is on.
 - Background worker: schedule and **Check now**, GitHub watch, signature check, write, read-back, cleanup.
 - Nextcloud client: WebDAV and OCS calls with the session cookies and request token.
 - Cleanup rule: a pure function from a folder listing to the names to delete.

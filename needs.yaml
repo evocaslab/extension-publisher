@@ -1,5 +1,5 @@
 # needs.yaml: what this repo needs, by context (contexts: run | develop | test | ci | release; level: required |
-# optional). Never a secret value. No extension code yet: the build tools come with the skeleton.
+# optional). Never a secret value.
 version: 1
 needs:
   - {kind: tool, name: git, contexts: [develop, release], level: required, why: version control and worktrees,
@@ -8,7 +8,9 @@ needs:
      check: command, fix: "install just (https://just.systems)"}
   - {kind: tool, name: prek, contexts: [develop, test], level: required, why: runs the gate hooks (.pre-commit-config.yaml),
      check: command, fix: "uv tool install prek"}
-  - {kind: tool, name: node, contexts: [develop, test], level: required, why: the markdownlint hook runs on Node,
+  - {kind: tool, name: node, contexts: [develop, test], level: required, why: the extension build and the markdownlint hook run on Node,
      check: command, fix: install Node.js LTS}
+  - {kind: tool, name: pnpm, contexts: [develop, test], level: required, why: installs the extension's dependencies from the lock file,
+     check: command, fix: "install pnpm (https://pnpm.io/installation)"}
   - {kind: network, hosts: [github.com], contexts: [develop, test], level: required,
      why: the hook repos are fetched on first use; later runs work offline, check: none}

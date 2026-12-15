@@ -1,0 +1,6 @@
+# 7-day cooldown on new releases (HQ practices/supply-chain-security.md). Dependency build scripts stay off unless
+# listed here.
+packages: ["."]
+minimumReleaseAge: 10080
+allowBuilds:
+  esbuild: true

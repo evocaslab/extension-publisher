@@ -11,7 +11,8 @@ folders, so the people who use them always find the current version and a plain 
 For: the person who releases tools and hands them to people who are not engineers. The tools are self-hosted browser
 extensions first; the publisher is not tied to one of them, and each tool has its own entry and folder.
 
-Status: planned. Nothing here runs yet and there is nothing to install; the design is in
+Status: planned. Only the skeleton exists (a settings page that saves entries; `just build` makes the folder to load
+unpacked), it publishes nothing yet; the design is in
 [docs/design/publisher.md](docs/design/publisher.md). The repository is named `extension-publisher`.
 
 Project page: <https://docs.evocaslab.com/extension-publisher/>.
@@ -71,6 +72,7 @@ Generated from `needs.yaml` (`needs render`).
 | `git` (tool) | develop, release | required | version control and worktrees |
 | `just` (tool) | develop, test | required | every command is a recipe |
 | `prek` (tool) | develop, test | required | runs the gate hooks (.pre-commit-config.yaml) |
-| `node` (tool) | develop, test | required | the markdownlint hook runs on Node |
+| `node` (tool) | develop, test | required | the extension build and the markdownlint hook run on Node |
+| `pnpm` (tool) | develop, test | required | installs the extension's dependencies from the lock file |
 | `github.com` (network) | develop, test | required | the hook repos are fetched on first use; later runs work offline |
 <!-- needs:end -->

@@ -1,0 +1,67 @@
+@import "@evocaslab/extension-kit/theme/tokens.css";
+
+body {
+  margin: 0;
+  background: var(--kit-paper);
+  color: var(--kit-ink);
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+fieldset {
+  border: 1px solid var(--kit-muted);
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="password"],
+input[type="number"],
+select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--kit-surface);
+  color: var(--kit-ink);
+  border: 1px solid var(--kit-muted);
+  padding: 0.25rem 0.5rem;
+}
+
+button {
+  background: var(--kit-primary);
+  color: var(--kit-on-primary);
+  border: 0;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+.settings-bar {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.settings-bar label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.settings-bar select {
+  width: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--kit-primary-text);
+  outline-offset: 2px;
+}

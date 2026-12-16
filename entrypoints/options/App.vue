@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { LANGUAGES, createTranslator, pickLocale } from "@evocaslab/extension-kit/i18n";
+import { MODES, type Mode, startTheme } from "@evocaslab/extension-kit/theme";
+import { onMounted, onUnmounted, ref } from "vue";
 
+import { en, uk, type Key } from "../../lib/locales";
 import { type Areas, MAX_KEEP, loadSettings, newEntry, saveSettings, type Settings } from "../../lib/settings";
 
 const areas: Areas = { local: browser.storage.local, session: browser.storage.session };
@@ -8,7 +11,34 @@ const areas: Areas = { local: browser.storage.local, session: browser.storage.se
 const settings = ref<Settings>({ entries: [], sessionTokensOnly: false });
 const message = ref("");
 
+const LOCALE_KEY = "shelfkeeper.locale";
+const supported = LANGUAGES.map((language) => language.code);
+const locale = ref(pickLocale(supported, navigator.languages, localStorage.getItem(LOCALE_KEY)));
+const t = createTranslator<Key>({ defaults: en, locales: { uk }, locale: () => locale.value });
+
+const theme = startTheme({
+  root: document.documentElement,
+  media: matchMedia("(prefers-color-scheme: dark)"),
+  storage: localStorage,
+  key: "shelfkeeper.theme",
+  events: globalThis,
+});
+const mode = ref<Mode>(theme.mode());
+onUnmounted(theme.stop);
+
+function setLocale(code: string): void {
+  locale.value = code;
+  localStorage.setItem(LOCALE_KEY, code);
+  document.documentElement.lang = code;
+}
+
+function setMode(value: string): void {
+  mode.value = value as Mode;
+  theme.setMode(mode.value);
+}
+
 onMounted(async () => {
+  document.documentElement.lang = locale.value;
   settings.value = await loadSettings(areas);
 });
 
@@ -33,25 +63,59 @@ function setLanguages(index: number, text: string): void {
 async function save(): Promise<void> {
   try {
     await saveSettings(areas, settings.value);
-    message.value = "Saved.";
+    message.value = t("options.saved");
   } catch (error) {
-    message.value = error instanceof Error ? error.message : "Could not save.";
+    message.value = error instanceof Error ? error.message : t("options.saveFailed");
   }
 }
 </script>
 
 <template>
   <main>
-    <h1>Shelfkeeper</h1>
-    <p>One entry per tool. Each has its own Nextcloud folder.</p>
+    <div class="settings-bar">
+      <label for="theme-mode">
+        {{ t("kit.theme") }}
+        <select
+          id="theme-mode"
+          :value="mode"
+          @change="setMode(($event.target as HTMLSelectElement).value)"
+        >
+          <option
+            v-for="item in MODES"
+            :key="item"
+            :value="item"
+          >
+            {{ t(item === "system" ? "kit.themeSystem" : item === "light" ? "kit.themeLight" : "kit.themeDark") }}
+          </option>
+        </select>
+      </label>
+      <label for="language">
+        {{ t("kit.language") }}
+        <select
+          id="language"
+          :value="locale"
+          @change="setLocale(($event.target as HTMLSelectElement).value)"
+        >
+          <option
+            v-for="language in LANGUAGES"
+            :key="language.code"
+            :value="language.code"
+          >
+            {{ language.label }}
+          </option>
+        </select>
+      </label>
+    </div>
+    <h1>{{ t("options.title") }}</h1>
+    <p>{{ t("options.intro") }}</p>
 
     <fieldset
       v-for="(entry, index) in settings.entries"
       :key="index"
     >
-      <legend>Entry {{ index + 1 }}</legend>
+      <legend>{{ t("options.entry", { n: index + 1 }) }}</legend>
       <label :for="`repository-${index}`">
-        GitHub repository (owner/name)
+        {{ t("options.repository") }}
         <input
           :id="`repository-${index}`"
           v-model="entry.repository"
@@ -59,7 +123,7 @@ async function save(): Promise<void> {
         >
       </label>
       <label :for="`package-${index}`">
-        Package name
+        {{ t("options.package") }}
         <input
           :id="`package-${index}`"
           v-model="entry.packageName"
@@ -67,7 +131,7 @@ async function save(): Promise<void> {
         >
       </label>
       <label :for="`key-${index}`">
-        Public key (base64)
+        {{ t("options.publicKey") }}
         <input
           :id="`key-${index}`"
           v-model="entry.publicKey"
@@ -75,7 +139,7 @@ async function save(): Promise<void> {
         >
       </label>
       <label :for="`folder-${index}`">
-        Nextcloud folder address
+        {{ t("options.folder") }}
         <input
           :id="`folder-${index}`"
           v-model="entry.folder"
@@ -83,7 +147,7 @@ async function save(): Promise<void> {
         >
       </label>
       <label :for="`keep-${index}`">
-        Versions to keep (1 to {{ MAX_KEEP }})
+        {{ t("options.keep", { max: MAX_KEEP }) }}
         <input
           :id="`keep-${index}`"
           v-model.number="entry.keep"
@@ -93,7 +157,7 @@ async function save(): Promise<void> {
         >
       </label>
       <label :for="`languages-${index}`">
-        Guide languages (comma separated)
+        {{ t("options.languages") }}
         <input
           :id="`languages-${index}`"
           type="text"
@@ -102,7 +166,7 @@ async function save(): Promise<void> {
         >
       </label>
       <label :for="`token-${index}`">
-        GitHub token (read-only)
+        {{ t("options.token") }}
         <input
           :id="`token-${index}`"
           v-model="entry.token"
@@ -114,7 +178,7 @@ async function save(): Promise<void> {
         type="button"
         @click="remove(index)"
       >
-        Remove entry
+        {{ t("options.remove") }}
       </button>
     </fieldset>
 
@@ -123,7 +187,7 @@ async function save(): Promise<void> {
         type="button"
         @click="add"
       >
-        Add entry
+        {{ t("options.add") }}
       </button>
     </p>
 
@@ -134,7 +198,7 @@ async function save(): Promise<void> {
           v-model="settings.sessionTokensOnly"
           type="checkbox"
         >
-        Keep tokens only for this browser session
+        {{ t("options.sessionOnly") }}
       </label>
     </p>
 
@@ -143,7 +207,7 @@ async function save(): Promise<void> {
         type="button"
         @click="save"
       >
-        Save
+        {{ t("options.save") }}
       </button>
     </p>
     <p role="status">

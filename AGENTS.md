@@ -22,3 +22,11 @@ colours are in [docs/brand.md](docs/brand.md).
   tests.
 - Keep `ARCHITECTURE.md` current when a part, store or external system is added or removed.
 - This repository is meant to be public: no private names, hostnames, accounts or links to private repositories.
+
+## Tasks live in HQ
+
+This repo keeps no `docs/backlog/B-*.md` files: its tasks live in HQ's backlog (`backlog_repo.source = hub`,
+exported at `8d9a5c63a494ecaf52bc6fa16fec1452a579fd1f`). Pick, claim, note, file and close them with the `hq` MCP (`backlog_next`,
+`backlog_file`, `backlog_done`) or `hq backlog`; the `no-backlog-files` hook refuses an item file. The old
+text of an item: `git show 8d9a5c63a494ecaf52bc6fa16fec1452a579fd1f:docs/backlog/<id>.md`. Practice: `tasks-in-hq` in HQ's
+`practices/` (no link: HQ is private and this file may be public).

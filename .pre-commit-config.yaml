@@ -27,8 +27,8 @@ repos:
     hooks:
       # The extension's own checks: types (vue-tsc), lint (strictest typescript-eslint, Vue, accessibility), unit tests.
       - id: extension-checks
-        name: extension types, lint and unit tests
-        entry: bash -c 'pnpm install --frozen-lockfile --silent && pnpm typecheck && pnpm lint && pnpm test'
+        name: extension types, lint, unit tests and builds
+        entry: bash -c 'pnpm install --frozen-lockfile --silent && pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm build:firefox'
         language: system
         pass_filenames: false
         files: ^(entrypoints/|lib/|public/|.*\.(ts|vue|js|json)$|pnpm-lock\.yaml$|pnpm-workspace\.yaml$)

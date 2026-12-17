@@ -2,6 +2,8 @@ import { defineConfig } from "wxt";
 
 export default defineConfig({
   modules: ["@wxt-dev/module-vue"],
+  // Without this, Vite's TypeScript transform resolves the root tsconfig's `extends` from the component's folder.
+  vite: () => ({ tsconfig: "tsconfig.json" }),
   outDirTemplate: "{{browser}}-mv{{manifestVersion}}",
   manifest: {
     name: "Shelfkeeper",

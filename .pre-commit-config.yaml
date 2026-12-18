@@ -23,6 +23,13 @@ repos:
     rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # v8.30.1
     hooks:
       - id: gitleaks
+  # A story of docs/user-stories.md marked built must name tests that exist, and the Index must match.
+  - repo: https://github.com/evocaslab/dossier
+    rev: 4c586b3404e4a440ac471e948def53f5fd0df7ae # v0.3.0
+    hooks:
+      - id: dossier
+        name: user stories name existing tests
+        args: [stories]
   - repo: local
     hooks:
       # The extension's own checks: types (vue-tsc), lint (strictest typescript-eslint, Vue, accessibility), unit tests.

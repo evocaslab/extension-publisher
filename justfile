@@ -13,6 +13,11 @@ default:
 q-check:
     prek run --all-files
 
+# Tag vX.Y.Z from a gate-green, landed main; local only (pushing the tag publishes, by hand)
+[group('release')]
+release version:
+    scripts/release.sh "{{ version }}"
+
 # Build the extension for Chrome into .output/chrome-mv3 ("Load unpacked")
 [group('build')]
 build:

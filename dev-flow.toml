@@ -1,0 +1,5 @@
+# This repo's development flow (HQ practices/dev-flow.md, "dev-flow.toml"): its kind and the pinned checker.
+# The tiers are in AGENTS.md and docs/dev-flow.md.
+
+kind = "tool" # released by a version tag; nothing is deployed
+tool = "0.5.0" # the checker (`tierline check`), the same pin as the `dev-flow` hook

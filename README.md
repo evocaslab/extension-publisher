@@ -17,6 +17,19 @@ unpacked), it publishes nothing yet; the design is in
 
 Project page: <https://docs.evocaslab.com/extension-publisher/>.
 
+## In plain words
+
+Shelfkeeper is a browser extension (currently planned, with only a settings skeleton built so far) for anyone who
+releases self-hosted tools—browser extensions first—and wants non-technical users to always have the latest version in
+Nextcloud. It watches GitHub for new releases, checks each file's cryptographic signature, and copies the `.zip` package
+alongside a plain-language install guide into your Nextcloud folder through your already signed-in browser
+session—needing zero Nextcloud passwords. Each tool gets its own folder, and Shelfkeeper keeps only the newest 3
+versions so things stay tidy.
+
+For example, when you publish version `1.4.0` of a tool on GitHub, Shelfkeeper verifies its signature, puts the zip and a
+step-by-step install guide into that tool's Nextcloud folder, and removes `1.0.0` so only the newest three versions
+remain.
+
 ## What it does
 
 The planned behaviour:

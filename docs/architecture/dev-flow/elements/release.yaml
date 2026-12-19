@@ -1,0 +1,6 @@
+id: release
+kind: component
+name: "Release tag vX.Y.Z"
+tags: [tier, final]
+lane: Release
+description: "just release tags locally; a pushed tag runs release.yml."

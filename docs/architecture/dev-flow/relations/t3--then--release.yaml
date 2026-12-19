@@ -1,0 +1,4 @@
+id: t3--then--release
+from: t3
+to: release
+label: "tag"

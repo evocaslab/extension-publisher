@@ -3,4 +3,4 @@ kind: component
 name: "T3 main"
 tags: [tier]
 lane: Main
-description: "check.yml again; pages.yml publishes docs/site."
+description: "check.yml again; pages.yml publishes docs/site. CI runs prek 0.6.1."

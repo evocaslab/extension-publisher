@@ -31,11 +31,11 @@ jobs:
         with:
           just-version: "1.59.0"
       - name: dev-flow rules
-        run: uvx prek@0.5.10 run dev-flow --all-files
+        run: uvx prek@0.6.1 run dev-flow --all-files
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: lts/*
           cache: pnpm
       - name: Run every hook
-        run: uvx prek@0.5.10 run --all-files --show-diff-on-failure
+        run: uvx prek@0.6.1 run --all-files --show-diff-on-failure

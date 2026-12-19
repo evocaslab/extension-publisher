@@ -27,3 +27,8 @@ build:
 [group('quality')]
 q-fast:
     prek run
+
+# Run the throwaway Docker Nextcloud spike end to end (pass --dry-run to print commands without Docker)
+[group('spike')]
+spike-nextcloud-docker *args:
+    bash spike/run-nextcloud-docker.sh "$@"

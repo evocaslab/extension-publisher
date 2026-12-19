@@ -49,6 +49,18 @@ requests. A background worker with host permissions adds only the cross-origin s
 
 ## Reproduce
 
+Run the one-command Docker spike runner (starts a throwaway `nextcloud:latest` container on `127.0.0.1:18080`, waits for
+readiness, disables `firstrunwizard`, runs `spike/nextcloud-session.mjs`, and tears the container down on exit):
+
+```bash
+just spike-nextcloud-docker
+```
+
+Override defaults with `NEXTCLOUD_SPIKE_PORT`, `NEXTCLOUD_SPIKE_SHOT` (default `tmp/nextcloud-spike.png`),
+`PLAYWRIGHT_DIR`, or `CHROMIUM_BIN`, or pass `--dry-run` to print the planned commands without starting Docker.
+
+Manual equivalent:
+
 ```bash
 docker run -d --name publisher-spike-nc -p 127.0.0.1:18080:80 -e SQLITE_DATABASE=nc \
   -e NEXTCLOUD_ADMIN_USER=admin -e NEXTCLOUD_ADMIN_PASSWORD=<choose one> nextcloud:latest
